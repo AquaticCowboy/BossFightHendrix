@@ -22,4 +22,6 @@ public class BossControlScript : MonoBehaviour
     [SerializeField] float moveSpeed = 4;
     [SerializeField] float turnSpeed = 0.1f;
 
+    [Header("Melee")]
+    [SerializeField] int attackRange = 5;
 }
