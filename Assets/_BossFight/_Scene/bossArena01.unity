@@ -1185,6 +1185,7 @@ GameObject:
   - component: {fileID: 1066961965}
   - component: {fileID: 1066961964}
   - component: {fileID: 1066961966}
+  - component: {fileID: 1066961968}
   m_Layer: 0
   m_Name: BossEnemy
   m_TagString: Untagged
@@ -1301,6 +1302,41 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 1
+--- !u!114 &1066961968
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1066961962}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66650f573bb62924ea3c3e4bdcfb40bd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BossControlScript
+  _agent: {fileID: 0}
+  currentState: 0
+  barrageTime: 0
+  chargeTime: 0
+  _player: {fileID: 0}
+  arenaCenter: {fileID: 0}
+  _anim: {fileID: 0}
+  moveSpeed: 2
+  turnSpeed: 45
+  attackRange: 5
+  meleeDamage: 10
+  meleeRecover: 0.3
+  chargeRange: 5
+  windUpTime: 1
+  chargeDurationTime: 1
+  chargeRecoveryTime: 1
+  jumpInterval: 69
+  jumpHieght: 5
+  barrageNumber: 1
+  barrageDelay: 3
+  fireballAmount: 5
+  spreadAngle: 180
+  barrageRecoveryTime: 1
 --- !u!4 &1128434685 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -2349476437193732044, guid: 1b024d322de215f4e844d6de08e2fb48, type: 3}
@@ -1475,6 +1511,9 @@ PrefabInstance:
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: bf722a4fefbd0c242b098dcb87a83810, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1673651137}
     - targetCorrespondingSourceObject: {fileID: 8487167654232718067, guid: bf722a4fefbd0c242b098dcb87a83810, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2059097705}
@@ -1513,6 +1552,43 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1003193941}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1673651135 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: bf722a4fefbd0c242b098dcb87a83810, type: 3}
+  m_PrefabInstance: {fileID: 1381466023}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1673651137
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1673651135}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a5ac11cc976e418e8d13136b07e1f52, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.AI.Navigation::Unity.AI.Navigation.NavMeshSurface
+  m_SerializedVersion: 0
+  m_AgentTypeID: 0
+  m_CollectObjects: 0
+  m_Size: {x: 10, y: 10, z: 10}
+  m_Center: {x: 0, y: 2, z: 0}
+  m_LayerMask:
+    serializedVersion: 2
+    m_Bits: 64
+  m_UseGeometry: 0
+  m_DefaultArea: 0
+  m_GenerateLinks: 0
+  m_IgnoreNavMeshAgent: 1
+  m_IgnoreNavMeshObstacle: 1
+  m_OverrideTileSize: 0
+  m_TileSize: 256
+  m_OverrideVoxelSize: 0
+  m_VoxelSize: 0.16666667
+  m_MinRegionArea: 2
+  m_NavMeshData: {fileID: 23800000, guid: 6dccfd8d13365794bbb561a91cb64290, type: 2}
+  m_BuildHeightMesh: 0
 --- !u!1001 &1706918317
 PrefabInstance:
   m_ObjectHideFlags: 0
