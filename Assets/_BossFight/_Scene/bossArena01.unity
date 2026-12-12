@@ -632,6 +632,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 37fcb7139adeadc41a95fefcdebefd00, type: 3}
       insertIndex: -1
       addedObject: {fileID: 435134064}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 37fcb7139adeadc41a95fefcdebefd00, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 435134066}
   m_SourcePrefab: {fileID: 100100000, guid: 37fcb7139adeadc41a95fefcdebefd00, type: 3}
 --- !u!4 &435134063 stripped
 Transform:
@@ -665,6 +668,20 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1852576806548013000, guid: 37fcb7139adeadc41a95fefcdebefd00, type: 3}
   m_PrefabInstance: {fileID: 435134062}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &435134066
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 113029792}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3720647c1ba40254cacb1b36039000f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BossMeleeVolumeScript
+  meleeVolume: {fileID: 2131573857}
+  isActive: 0
 --- !u!1 &528230218
 GameObject:
   m_ObjectHideFlags: 0
@@ -1186,6 +1203,7 @@ GameObject:
   - component: {fileID: 1066961964}
   - component: {fileID: 1066961966}
   - component: {fileID: 1066961968}
+  - component: {fileID: 1066961969}
   m_Layer: 0
   m_Name: BossEnemy
   m_TagString: Untagged
@@ -1225,7 +1243,7 @@ NavMeshAgent:
   m_Acceleration: 8
   avoidancePriority: 50
   m_AngularSpeed: 120
-  m_StoppingDistance: 0
+  m_StoppingDistance: 1.4
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
@@ -1321,15 +1339,40 @@ MonoBehaviour:
   _player: {fileID: 0}
   arenaCenter: {fileID: 0}
   _anim: {fileID: 0}
+  cc: {fileID: 0}
   moveSpeed: 2
-  turnSpeed: 45
-  attackRange: 5
+  turnSpeed: 90
+  moveAnimation:
+    name: Speed
+    hash: 0
+    clip: {fileID: 0}
+    animationSpeed: 1
+  meleeRange: 1.5
+  meleeAngle: 0.45
   meleeDamage: 10
   meleeRecover: 0.3
-  chargeRange: 5
+  meleeAnimation:
+    name: Melee
+    hash: 0
+    clip: {fileID: -203655887218126122, guid: 4fe4f14e3bb683740bebc59fb924c327, type: 3}
+    animationSpeed: 1
+  maxChargeRange: 10
+  minChargeRange: 5
+  chargeSpeed: 10
+  chargeAngle: 0
   windUpTime: 1
-  chargeDurationTime: 1
+  chargeDurationTime: 0.5
   chargeRecoveryTime: 1
+  windUpAnimation:
+    name: WindUp
+    hash: 0
+    clip: {fileID: -203655887218126122, guid: 28faa6239c6d3144c92357d2a9d799fc, type: 3}
+    animationSpeed: 1
+  chargeAnimation:
+    name: Charge
+    hash: 0
+    clip: {fileID: -4692399515698508672, guid: 28faa6239c6d3144c92357d2a9d799fc, type: 3}
+    animationSpeed: 1
   jumpInterval: 69
   jumpHieght: 5
   barrageNumber: 1
@@ -1337,6 +1380,37 @@ MonoBehaviour:
   fireballAmount: 5
   spreadAngle: 180
   barrageRecoveryTime: 1
+  summonAnimation:
+    name: Summon
+    hash: 0
+    clip: {fileID: -203655887218126122, guid: 0020b048ab4919448bf0e95f96dd7be8, type: 3}
+    animationSpeed: 1
+  inAction: 0
+--- !u!143 &1066961969
+CharacterController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1066961962}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Height: 2
+  m_Radius: 0.5
+  m_SlopeLimit: 45
+  m_StepOffset: 0.3
+  m_SkinWidth: 0.08
+  m_MinMoveDistance: 0.001
+  m_Center: {x: 0, y: 1.07, z: 0}
 --- !u!4 &1128434685 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -2349476437193732044, guid: 1b024d322de215f4e844d6de08e2fb48, type: 3}
@@ -1393,6 +1467,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 83dbe47d2216adc49a09e15734305c7f, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 83dbe47d2216adc49a09e15734305c7f, type: 3}
+      propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 83dbe47d2216adc49a09e15734305c7f, type: 3}
@@ -1787,6 +1865,10 @@ PrefabInstance:
     - target: {fileID: -8679921383154817045, guid: 83dbe47d2216adc49a09e15734305c7f, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 83dbe47d2216adc49a09e15734305c7f, type: 3}
+      propertyPath: m_Enabled
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 83dbe47d2216adc49a09e15734305c7f, type: 3}
       propertyPath: m_Name

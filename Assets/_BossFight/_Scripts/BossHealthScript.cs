@@ -3,6 +3,7 @@ using UnityEngine;
 
 public class BossHealthScript : MonoBehaviour
 {
+    BossControlScript BCS;
     Animator anim;
     public int bossHealth = 300;
     public int hitDamage = 10;
@@ -20,6 +21,7 @@ public class BossHealthScript : MonoBehaviour
     {
         skin = GetComponentInChildren<SkinnedMeshRenderer>();
         anim = GetComponentInChildren<Animator>();
+        BCS = GetComponent<BossControlScript>();
     }
 
     private void Update()
@@ -48,6 +50,7 @@ public class BossHealthScript : MonoBehaviour
         }
         else
         {
+            BCS.enabled = false;
             anim.SetTrigger("Dead");
         }
     }
